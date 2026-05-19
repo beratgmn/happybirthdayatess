@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yöneticimize Özel Sürpriz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050508;
+            color: #c5c6c7;
+            overflow-x: hidden;
+        }
+
+        /* Ekran Genel Ayarları */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, #0a1128 0%, #050508 100%);
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* Siber / Neon Buton Tasarımı */
+        .btn {
+            padding: 15px 40px;
+            font-size: 20px;
+            background-color: #0b0c10;
+            color: #00d2ff;
+            border: 2px solid #00d2ff;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #00d2ff;
+            color: #050508;
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.6);
+        }
+
+        /* GİRİŞ HİKAYESİ EKRANLARI */
+        .story-text {
+            font-size: 32px;
+            color: #00d2ff;
+            max-width: 800px;
+            line-height: 1.6;
+            font-weight: bold;
+            animation: fadeIn 1s ease;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+            padding: 0 10px;
+        }
+
+        /* BALON PATLATMA */
+        #screen-balloon {
+            position: relative;
+            overflow: hidden;
+        }
+        #score-board {
+            position: absolute;
+            top: 20px;
+            font-size: 24px;
+            color: #00d2ff;
+            font-weight: bold;
+            z-index: 10;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 75px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            cursor: pointer;
+            animation: floatUp 4s linear infinite;
+            bottom: -100px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+        }
+        .balloon:after {
+            content: "▲";
+            font-size: 10px;
+            color: inherit;
+            position: absolute;
+            bottom: -8px;
+            left: 24px;
+        }
+        @keyframes floatUp {
+            0% { bottom: -100px; transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { bottom: 100vh; transform: translateX(-20px); }
+        }
+
+        /* BISMILLAH EKRANI */
+        .bismillah-text {
+            font-size: 54px;
+            color: #00d2ff;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+        }
+
+        /* İNTERAKTİF YÖNETİCİ PANELİ */
+        .panel-container {
+            background: rgba(11, 12, 16, 0.7);
+            border: 2px solid #00d2ff;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        .panel-btn {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #050508;
+            border: 1px solid #46a29f;
+            color: #c5c6c7;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .panel-btn:hover {
+            border-color: #00d2ff;
+            color: #00d2ff;
+            background: rgba(0, 210, 255, 0.05);
+        }
+        #panel-alert {
+            margin-top: 15px;
+            font-size: 16px;
+            color: #ff4757;
+            font-weight: bold;
+            min-height: 24px;
+        }
+
+        /* GALERİ VE KART TASARIMLARI */
+        .gallery-title {
+            font-size: 36px;
+            margin: 20px 0 30px 0;
+            color: #00d2ff;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        .memory-card {
+            background: rgba(31, 40, 51, 0.6);
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid rgba(70, 162, 159, 0.5);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .memory-card:hover {
+            transform: translateY(-8px);
+            border-color: #00d2ff;
+            box-shadow: 0 8px 30px rgba(0, 210, 255, 0.35);
+        }
+        .memory-card img {
+            width: 100%;
+            height: 350px; 
+            object-fit: contain; 
+            background-color: #0c1017;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .memory-card p {
+            margin-top: 15px;
+            font-size: 16px; 
+            color: #ffffff;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* DAKTİLO UZUN YAZI EKRANI */
+        #typewriter-text {
+            font-size: 24px;
+            line-height: 1.8;
+            color: #00d2ff;
+            max-width: 800px;
+            text-align: left;
+            white-space: pre-wrap;
+            border-right: 3px solid #46a29f;
+            padding-right: 5px;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.1);
+        }
+
+        /* SİMSİYAH KAPANIŞ */
+        #screen-final {
+            background: #000000 !important;
+        }
+        .final-text {
+            font-size: 72px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            animation: pulse 2.5s infinite;
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka plan müzik elementi -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- GİRİŞ HİKAYESİ EKRANLARI -->
+    <div id="story1" class="screen active">
+        <div class="story-text">22 yıl önce...</div>
+        <button class="btn" onclick="startStoryWithMusic()">Devam Et ➔</button>
+    </div>
+
+    <div id="story2" class="screen">
+        <div class="story-text">Bugün çok önemli biri doğdu.</div>
+        <button class="btn" onclick="nextStory('story2', 'story3')">Devam Et ➔</button>
+    </div>
+
+    <div id="story3" class="screen">
+        <div class="story-text">Bizim için her şeyi yapan, bizimle üzülen, bizimle gülen...</div>
+        <button class="btn" onclick="nextStory('story3', 'story4')">Devam Et ➔</button>
+    </div>
+
+    <div id="story4" class="screen">
+        <div class="story-text">Bir yöneticiden çok, bir arkadaş olan...</div>
+        <button class="btn" onclick="nextStory('story4', 'story5')">Devam Et ➔</button>
+    </div>
+
+    <div id="story5" class="screen">
+        <div class="story-text">Derdimizi kendine dert edinen...</div>
+        <button class="btn" onclick="nextStory('story5', 'story6')">Devam Et ➔</button>
+    </div>
+
+    <div id="story6" class="screen">
+        <div class="story-text">Neyse lafı çok uzatmayayım ;D</div>
+        <button class="btn" onclick="startBalloons('story6')">O Zaman Başlayalım! 🎈</button>
+    </div>
+
+
+    <!-- BALON PATLATMA EKRANI -->
+    <div id="screen-balloon" class="screen">
+        <div id="score-board">Patlatılan Balon: <span id="count">0</span> / 10</div>
+    </div>
+
+
+    <!-- BISMILLAH EKRANI -->
+    <div id="screen-bismillah" class="screen">
+        <div class="bismillah-text">Bismillah...</div>
+        <button class="btn" onclick="goToScreen('screen-bismillah', 'screen-panel')">Yönetim Paneli 🛠️</button>
+    </div>
+
+
+    <!-- İNTERAKTİF YÖNETİCİ PANELİ -->
+    <div id="screen-panel" class="screen">
+        <h1 class="gallery-title">⚡ Sistem Yönetim Paneli</h1>
+        <div class="panel-container">
+            <p style="margin-bottom: 15px; color:#46a29f;">Lütfen yapmak istediğiniz işlemi seçin:</p>
+            <button class="panel-btn" onclick="triggerPanelAction('izin')">📋 Ekibe Haftalık İzin Ver</button>
+            <button class="panel-btn" onclick="triggerPanelAction('kaos')">🔥 Gruba Kaos Modu Sal</button>
+            <button class="panel-btn" onclick="triggerPanelAction('gulumse')">✨ Her Şeyi Durdur ve Gülümse</button>
+            <div id="panel-alert"></div>
+        </div>
+        <!-- İlk galeri sayfasına yönlendiriyor -->
+        <button class="btn" id="panel-continue-btn" style="display:none;" onclick="goToScreen('screen-panel', 'screen-anilar')">Anılarımızı İncele 📸</button>
+    </div>
+
+
+    <!-- SAYFA 1: ANILAR EKRANI (15 ADET) -->
+    <div id="screen-anilar" class="screen" style="padding: 40px 20px; justify-content: flex-start;">
+        <h1 class="gallery-title">📸 Birlikte Biriktirdiğimiz Anılar</h1>
+        <div class="grid-container" id="anilar-grid">
+            <!-- JavaScript burayı dolduracak -->
+        </div>
+        <!-- İkinci galeri sayfasına geçiş butonu -->
+        <button class="btn" style="margin-bottom: 50px;" onclick="goToScreen('screen-anilar', 'screen-mesajlar')">Şimdi de Ekibin Mesajları! ➔</button>
+    </div>
+
+
+    <!-- SAYFA 2: EKİP MESAJLARI EKRANI (35 ADET) -->
+    <div id="screen-mesajlar" class="screen" style="padding: 40px 20px; justify-content: flex-start;">
+        <h1 class="gallery-title">💬 Bizden Sana Gelen Mesajlar</h1>
+        <div class="grid-container" id="mesajlar-grid">
+            <!-- JavaScript burayı dolduracak -->
+        </div>
+        <!-- Yazı ekranına geçiş butonu -->
+        <button class="btn" style="margin-bottom: 50px;" onclick="startTypewriterScreen()">Sana Az Bile... ✉️</button>
+    </div>
+
+
+    <!-- UZUN GENEL MESAJ EKRANI -->
+    <div id="screen-typewriter" class="screen">
+        <div id="typewriter-text"></div>
+    </div>
+
+
+    <!-- SİMSİYAH SON EKRAN -->
+    <div id="screen-final" class="screen">
+        <div class="final-text">İyi ki Sen... 🖤</div>
+    </div>
+
+
+    <script>
+        // ========================================================
+        // 📸 SAYFA 1: ANILAR YÜKLEME ALANI (TOPLAM 15 TANE)
+        // ========================================================
+        const ani1 = "https://i.postimg.cc/JnkFTXxH/IMG-20260514-113730.jpg";
+        const ani2 = "https://i.postimg.cc/DwhZRFqV/IMG-20260502-095852.jpg";
+        const ani3 = "https://i.postimg.cc/RVKhPqJP/IMG-20260502-095906.jpg";
+        const ani4 = "https://i.postimg.cc/kgLj71gG/IMG-20260428-201404.jpg";
+        const ani5 = "https://i.postimg.cc/9Qsxc8Qr/IMG-20260428-201229.jpg";
+        const ani6 = "https://i.postimg.cc/YCTXtnCp/IMG-20260428-201432.jpg";
+        const ani7 = "https://i.postimg.cc/cHzGW72r/IMG-20260502-125423.jpg";
+        const ani8 = "https://i.postimg.cc/xqDrJf0b/IMG-20260502-125442.jpg";
+        const ani9 = "https://i.postimg.cc/tTj2xs6F/IMG-20260428-201202.jpg";
+        const ani10 = "https://i.postimg.cc/t4sSQQyd/IMG-20260428-201630.jpg";
+        const ani11 = "https://i.postimg.cc/L8JCKKR0/IMG-20260428-201613.jpg";
+        const ani12 = "https://i.postimg.cc/ht8nmdzw/IMG-20260502-133723.jpg";
+        const ani13 = "https://i.postimg.cc/htRghrjt/IMG-20260502-133812.jpg";
+        const ani14 = "https://i.postimg.cc/P5Hx0hmj/IMG-20260514-113701.jpg";
+        const ani15 = "https://i.postimg.cc/SNN1dYvv/lllllll.png";
+     
+
+        const anilarData = [
+            { img: ani1, text: "" },
+            { img: ani2, text: "" },
+            { img: ani3, text: "" },
+            { img: ani4, text: "" },
+            { img: ani5, text: "" },
+            { img: ani6, text: "" },
+            { img: ani7, text: "" },
+            { img: ani8, text: "" },
+            { img: ani9, text: "" },
+            { img: ani10, text: "" },
+            { img: ani11, text: "" },
+            { img: ani12, text: "" },
+            { img: ani13, text: "" },
+            { img: ani14, text: "" },
+            { img: ani15, text: "çok korkunç..." }
+            
+        ];
+
+        // ========================================================
+        // 💬 SAYFA 2: EKİP MESAJLARI YÜKLEME ALANI (TOPLAM 35 TANE)
+        // ========================================================
+        const msg1 = "https://i.postimg.cc/kXxdbbL5/IMG-20260519-WA0038.jpg"; const msg2 = "https://i.postimg.cc/CLjVqq9M/IMG-20260519-WA0040.jpg"; const msg3 = "https://i.postimg.cc/hP9qddNf/IMG-20260519-WA0039.jpg";
+        const msg4 = "https://i.postimg.cc/5NcVy3K6/IMG-20260519-WA0041.jpg"; const msg5 = "https://i.postimg.cc/Gh0CtQg8/IMG-20260519-WA0042.jpg"; const msg6 = "https://i.postimg.cc/hPFBvrZj/IMG-20260519-WA0043.jpg";
+        const msg7 = "https://i.postimg.cc/pXNHrZG6/IMG-20260519-WA0044.jpg"; const msg8 = "https://i.postimg.cc/L4gSm7Dp/IMG-20260519-WA0045.jpg"; const msg9 = "https://i.postimg.cc/9MrhRNj4/IMG-20260519-WA0061.jpg";
+        const msg10 = "https://i.postimg.cc/KvX2jNpG/IMG-20260519-WA0046.jpg"; const msg11 = "https://i.postimg.cc/4NCgy52Y/IMG-20260519-WA0047.jpg"; const msg12 = "https://i.postimg.cc/tRnb9fkQ/IMG-20260519-WA0048.jpg";
+        const msg13 = "https://i.postimg.cc/Xq56xGq7/IMG-20260519-WA0049.jpg"; const msg14 = "https://i.postimg.cc/BbFfNL6M/IMG-20260519-WA0050.jpg"; const msg15 = "https://i.postimg.cc/mDJGQNb6/IMG-20260519-WA0051.jpg";
+        const msg16 = "https://i.postimg.cc/7PJ4qcVF/IMG-20260519-WA0052.jpg"; const msg17 = "https://i.postimg.cc/nrmfTjz2/IMG-20260519-WA0053.jpg"; const msg18 = "https://i.postimg.cc/d1pK8mq4/IMG-20260519-WA0054.jpg";
+        const msg19 = "https://i.postimg.cc/yxRCngdr/IMG-20260519-WA0055.jpg"; const msg20 = "https://i.postimg.cc/FR8Qjg9T/IMG-20260519-WA0056.jpg"; const msg21 = "https://i.postimg.cc/zDHNqM7N/IMG-20260519-WA0057.jpg";
+        const msg22 = "https://i.postimg.cc/wMNYFyvf/IMG-20260519-WA0058.jpg"; const msg23 = "https://i.postimg.cc/KzwynrZr/IMG-20260519-WA0059.jpg"; const msg24 = "https://i.postimg.cc/50TMwqxp/IMG-20260519-WA0060.jpg";
+        const msg25 = "https://i.postimg.cc/1R2XyD1L/IMG-20260519-WA0071.jpg"; const msg26 = "https://i.postimg.cc/j5k5w7w3/IMG-20260519-WA0070.jpg"; const msg27 = "https://i.postimg.cc/1R2XyDZz/IMG-20260519-WA0067.jpg";
+        const msg28 = "https://i.postimg.cc/c12CdfNy/IMG-20260519-WA0066.jpg"; const msg29 = "https://i.postimg.cc/bYWrq1jG/IMG-20260519-WA0065.jpg"; const msg30 = "https://i.postimg.cc/BZkbJ2fz/IMG-20260519-WA0068.jpg";
+        const msg31 = "https://i.postimg.cc/KcwjmtyR/IMG-20260519-WA0064.jpg"; const msg32 = "https://i.postimg.cc/c12CdfNq/IMG-20260519-WA0069.jpg"; const msg33 = "";
+        const msg34 = ""; const msg35 = "";
+        const mesajlarData = [
+            { img: msg1, text: "1. Ekip Mesajı" }, { img: msg2, text: "2. Ekip Mesajı" },
+            { img: msg3, text: "3. Ekip Mesajı" }, { img: msg4, text: "4. Ekip Mesajı" },
+            { img: msg5, text: "5. Ekip Mesajı" }, { img: msg6, text: "6. Ekip Mesajı" },
+            { img: msg7, text: "7. Ekip Mesajı" }, { img: msg8, text: "8. Ekip Mesajı" },
+            { img: msg9, text: "9. Ekip Mesajı" }, { img: msg10, text: "10. Ekip Mesajı" },
+            { img: msg11, text: "11. Ekip Mesajı" }, { img: msg12, text: "12. Ekip Mesajı" },
+            { img: msg13, text: "13. Ekip Mesajı" }, { img: msg14, text: "14. Ekip Mesajı" },
+            { img: msg15, text: "15. Ekip Mesajı" }, { img: msg16, text: "16. Ekip Mesajı" },
+            { img: msg17, text: "17. Ekip Mesajı" }, { img: msg18, text: "18. Ekip Mesajı" },
+            { img: msg19, text: "19. Ekip Mesajı" }, { img: msg20, text: "20. Ekip Mesajı" },
+            { img: msg21, text: "21. Ekip Mesajı" }, { img: msg22, text: "22. Ekip Mesajı" },
+            { img: msg23, text: "23. Ekip Mesajı" }, { img: msg24, text: "24. Ekip Mesajı" },
+            { img: msg25, text: "25. Ekip Mesajı" }, { img: msg26, text: "26. Ekip Mesajı" },
+            { img: msg27, text: "27. Ekip Mesajı" }, { img: msg28, text: "28. Ekip Mesajı" },
+            { img: msg29, text: "29. Ekip Mesajı" }, { img: msg30, text: "30. Ekip Mesajı" },
+            { img: msg31, text: "31. Ekip Mesajı" }, { img: msg32, text: "32. Ekip Mesajı" },
+            { img: msg33, text: "" }, { img: msg34, text: "" },
+            { img: msg35, text: "" }
+        ];
+
+        // Daktilo Yazısı
+        const longMessage = "hayatımıza kattığın tüm güzellikler için yüzümüzü güldürdüğün her an için sana ne kadar teşekkür etsek az senin gibi özel içi güzel kalbi sevgiyle dolu bir insanın hayatımızda olması bu dünyadaki en kıymetli şeylerden biri zaman geçip gidiyor ama seninle yaşadığımız her an hafızamızın en güzel yerinde kalıyor gülüşün sesin varlığın bile içimizi ısıtmaya yetiyor umuyoruz ki yeni yaşında ve bundan sonraki her gününde yüzünden gülümseme kalbinden huzur eksik olmaz tüm hayallerin bir bir gerçek olsun sağlık mutluluk başarı ve en önemlisi seni çok seven insanların sevgisi hep seninle olsun iyi ki varsın iyi ki hayatımızdasın.";
+
+        // --- FONKSİYONLAR ---
+        function startStoryWithMusic() {
+            const music = document.getElementById('bg-music');
+            music.play().catch(e => console.log("Müzik engellendi:", e));
+            nextStory('story1', 'story2');
+        }
+
+        function nextStory(current, next) {
+            document.getElementById(current).classList.remove('active');
+            document.getElementById(next).classList.add('active');
+        }
+
+        function goToScreen(current, next) {
+            document.getElementById(current).classList.remove('active');
+            document.getElementById(next).classList.add('active');
+            window.scrollTo(0, 0); // Sayfa değiştiğinde en yukarı çıkmasını sağlar
+        }
+
+        let balloonInterval;
+        function startBalloons(current) {
+            goToScreen(current, 'screen-balloon');
+            balloonInterval = setInterval(createBalloon, 700);
+        }
+
+        let poppedCount = 0;
+        const screenBalloon = document.getElementById('screen-balloon');
+        const countDisplay = document.getElementById('count');
+        const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#9b59b6', '#ff6b81', '#00d2ff', '#fe346e'];
+
+        function createBalloon() {
+            if (poppedCount >= 10) return;
+            
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.backgroundColor = randomColor;
+            balloon.style.color = randomColor;
+            balloon.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+            balloon.style.animationDuration = (Math.random() * 2 + 3) + 's';
+
+            balloon.addEventListener('click', () => {
+                balloon.remove();
+                poppedCount++;
+                countDisplay.innerText = poppedCount;
+                
+                if (poppedCount === 10) {
+                    clearInterval(balloonInterval);
+                    setTimeout(() => {
+                        goToScreen('screen-balloon', 'screen-bismillah');
+                    }, 500);
+                }
+            });
+
+            screenBalloon.appendChild(balloon);
+
+            setTimeout(() => {
+                if(balloon.parentNode) balloon.remove();
+            }, 5000);
+        }
+
+        function triggerPanelAction(type) {
+            const alertBox = document.getElementById('panel-alert');
+            const continueBtn = document.getElementById('panel-continue-btn');
+            
+            if (type === 'izin') {
+                alertBox.style.color = '#ff4757';
+                alertBox.innerText = "❌ Hata 404: Bu yetki bugünlük elinizden alındı, sadece dinlenin!";
+            } else if (type === 'kaos') {
+                alertBox.style.color = '#ffa502';
+                alertBox.innerText = "🔥 Kaos modu engellendi. Bugün sadece huzur modu aktif!";
+            } else if (type === 'gulumse') {
+                alertBox.style.color = '#2ed573';
+                alertBox.innerText = "✨ Harika! Yüzünüzdeki gülümseme algılandı. Sistem açılıyor...";
+                continueBtn.style.display = 'inline-block';
+            }
+        }
+
+        // 1. Sayfayı Doldurma (Anılar)
+        const anilarGrid = document.getElementById('anilar-grid');
+        anilarData.forEach(item => {
+            const card = document.createElement('div');
+            card.classList.add('memory-card');
+            card.innerHTML = `<img src="${item.img}" alt="Anı Görsel" onerror="this.src='https://placehold.co/400x350/0c1017/00d2ff?text=An%C4%B1+Foto%C4%9Fraf%C4%B1'"><p>${item.text}</p>`;
+            anilarGrid.appendChild(card);
+        });
+
+        // 2. Sayfayı Doldurma (Mesajlar)
+        const mesajlarGrid = document.getElementById('mesajlar-grid');
+        mesajlarData.forEach(item => {
+            const card = document.createElement('div');
+            card.classList.add('memory-card');
+            card.innerHTML = `<img src="${item.img}" alt="Mesaj Görsel" onerror="this.src='https://placehold.co/400x350/0c1017/00d2ff?text=Ekip+Mesaj%C4%B1'"><p>${item.text}</p>`;
+            mesajlarGrid.appendChild(card);
+        });
+
+        function startTypewriterScreen() {
+            goToScreen('screen-mesajlar', 'screen-typewriter');
+            const textContainer = document.getElementById('typewriter-text');
+            let index = 0;
+
+            function type() {
+                if (index < longMessage.length) {
+                    textContainer.textContent += longMessage.charAt(index);
+                    index++;
+                    setTimeout(type, 50); 
+                } else {
+                    textContainer.style.borderRight = "none";
+                    setTimeout(() => {
+                        goToScreen('screen-typewriter', 'screen-final');
+                    }, 3000);
+                }
+            }
+            setTimeout(type, 1000);
+        }
+    </script>
+</body>
+</html>
